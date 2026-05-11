@@ -16,7 +16,25 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                try {
+                  var theme = localStorage.getItem('moodmate:theme') || 'system';
+                  var resolvedTheme = theme === 'dark' || theme === 'light'
+                    ? theme
+                    : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                  document.documentElement.dataset.theme = resolvedTheme;
+                  document.documentElement.style.colorScheme = resolvedTheme;
+                } catch (error) {}
+              })();
+            `,
+          }}
+        />
+      </head>
       <body suppressHydrationWarning className="min-h-screen bg-[#fbf4eb] text-slate-900">
         <div className="fixed inset-0 -z-20 overflow-hidden">
           <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-amber-200/35 blur-3xl" />

@@ -21,13 +21,49 @@ export default function MoodCard({ mood, selected = false, onSelect }) {
 
       <div className="relative z-10 flex h-full flex-col">
         <div className="flex items-start justify-between gap-3">
-          <motion.span
-            animate={{ y: [0, -5, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="text-4xl"
-          >
-            {mood.icon}
-          </motion.span>
+          <div className="relative flex h-14 w-14 items-center justify-center">
+            {selected ? (
+              <>
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ scale: [1, 1.18, 1], opacity: [0.35, 0.85, 0.35] }}
+                  transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute inset-0 rounded-full bg-white/20 blur-lg"
+                />
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ y: [0, -16, 0], x: [0, 3, 0], rotate: [0, -12, 12, 0] }}
+                  transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute -top-2 -right-2 text-lg"
+                >
+                  ✨
+                </motion.span>
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ y: [0, -12, 0], x: [0, -3, 0], rotate: [0, 12, -12, 0] }}
+                  transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut', delay: 0.1 }}
+                  className="absolute -bottom-1 -left-2 text-lg"
+                >
+                  ✦
+                </motion.span>
+              </>
+            ) : null}
+            <motion.span
+              animate={
+                selected
+                  ? { y: [0, -10, 0], scale: [1, 1.2, 1], rotate: [0, -8, 8, 0] }
+                  : { y: [0, -5, 0] }
+              }
+              transition={
+                selected
+                  ? { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }
+                  : { duration: 4.5, repeat: Infinity, ease: 'easeInOut' }
+              }
+              className={`text-4xl ${selected ? 'drop-shadow-[0_0_20px_rgba(255,255,255,0.55)]' : ''}`}
+            >
+              {mood.icon}
+            </motion.span>
+          </div>
           <span className="rounded-full border border-white/30 bg-white/20 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.26em] text-white/90 backdrop-blur">
             {selected ? 'Selected' : 'Tap to choose'}
           </span>
